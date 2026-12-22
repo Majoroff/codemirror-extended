@@ -1,0 +1,184 @@
+joomla-editor-codemirror.codemirrorextended {
+  position: relative;
+  display: block;
+}
+
+.codemirrorextended-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border-color, #ced4da);
+  border-bottom: 0;
+  border-radius: .25rem .25rem 0 0;
+  background: var(--body-bg, #fff);
+}
+
+.codemirrorextended-toolbar__group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.codemirrorextended-wrap {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .4rem;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.codemirrorextended-indent-info {
+  color: var(--secondary-color, #6c757d);
+  font-size: .875rem;
+}
+
+.codemirrorextended-goto {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.codemirrorextended-goto-input {
+  width: 6.25rem;
+  min-width: 5.25rem;
+}
+
+.codemirrorextended-status {
+  flex: 0 0 auto;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.codemirrorextended-status--saved {
+  color: var(--success, #198754);
+}
+
+.codemirrorextended-status--modified {
+  color: var(--warning, #b58105);
+}
+
+.codemirrorextended-status--saving {
+  color: var(--info, #0dcaf0);
+}
+
+.codemirrorextended-status--error {
+  color: var(--danger, #dc3545);
+}
+
+joomla-editor-codemirror.codemirrorextended .cm-editor {
+  position: relative !important;
+  border-radius: 0 0 .25rem .25rem;
+}
+
+
+
+/* Preserve Joomla's F10 full-screen mode while keeping the extended toolbar visible. */
+joomla-editor-codemirror.codemirrorextended.fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1090 !important;
+  display: flex !important;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: hidden;
+  background: var(--body-bg, #fff);
+}
+
+joomla-editor-codemirror.codemirrorextended.fullscreen > .codemirrorextended-toolbar {
+  flex: 0 0 auto;
+  border-radius: 0;
+}
+
+joomla-editor-codemirror.codemirrorextended.fullscreen > .cm-editor,
+joomla-editor-codemirror.codemirrorextended.fullscreen .cm-editor {
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+joomla-editor-codemirror.codemirrorextended.fullscreen .cm-scroller {
+  height: 100%;
+  max-height: 100%;
+  overflow: auto !important;
+}
+
+/* Keep the extended toolbar visible while only the template source scrolls. */
+joomla-editor-codemirror.codemirrorextended-template-file-editor {
+  display: flex;
+  flex-direction: column;
+  height: clamp(24rem, 60vh, 31.25rem);
+  min-height: 0;
+  overflow: hidden;
+}
+
+joomla-editor-codemirror.codemirrorextended-template-file-editor > .codemirrorextended-toolbar {
+  flex: 0 0 auto;
+}
+
+joomla-editor-codemirror.codemirrorextended-template-file-editor > .cm-editor,
+joomla-editor-codemirror.codemirrorextended-template-file-editor .cm-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  overflow: hidden;
+}
+
+joomla-editor-codemirror.codemirrorextended-template-file-editor .cm-scroller {
+  height: 100%;
+  max-height: 100%;
+  overflow: auto !important;
+}
+
+/* Modal editors use their own controls and saving logic. */
+.modal .codemirrorextended-toolbar,
+[role="dialog"] .codemirrorextended-toolbar,
+.codemirrorextended-exclude .codemirrorextended-toolbar,
+[data-codemirrorextended="0"] .codemirrorextended-toolbar,
+[data-codemirrorextended="off"] .codemirrorextended-toolbar,
+[data-codemirrorextended="false"] .codemirrorextended-toolbar,
+joomla-editor-codemirror[data-codemirrorextended="0"] > .codemirrorextended-toolbar,
+joomla-editor-codemirror[data-codemirrorextended="off"] > .codemirrorextended-toolbar,
+joomla-editor-codemirror[data-codemirrorextended="false"] > .codemirrorextended-toolbar {
+  display: none !important;
+}
+
+joomla-editor-codemirror.codemirrorextended-no-wrap .cm-content {
+  min-width: max-content;
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+joomla-editor-codemirror.codemirrorextended-wrap-enabled .cm-content {
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  joomla-editor-codemirror.codemirrorextended-template-file-editor {
+    height: 60vh;
+    min-height: 20rem;
+  }
+
+  .codemirrorextended-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_codemirrorextended</name>
+    <author>joomla.center</author>
+    <creationDate>2026-08</creationDate>
+    <copyright>(C) 2026 joomla.center</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>info@joomla.center</authorEmail>
+    <authorUrl>https://joomcenter.net</authorUrl>
+    <version>1.0.12</version>
+    <description>PLG_SYSTEM_CODEMIRROREXTENDED_DESCRIPTION</description>
+	<updateservers>
+      <server type="extension" priority="1" name="Codemirror Extended updates">https://joomla.center/update?element=codemirrorextended</server>
+	</updateservers>
+	<changelogurl>https://joomla.center/changelog?element=codemirrorextended</changelogurl>
+
+    <namespace path="src">Joomla\Plugin\System\CodeMirrorExtended</namespace>
+
+    <files>
+        <folder plugin="codemirrorextended">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+
+    <media destination="plg_system_codemirrorextended" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>js</folder>
+        <folder>css</folder>
+    </media>
+
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_codemirrorextended.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_codemirrorextended.sys.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_codemirrorextended.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_codemirrorextended.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELDSET_EDITOR">
+                <field
+                    name="administrator"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ADMINISTRATOR_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ADMINISTRATOR_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="site"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_SITE_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_SITE_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="enable_tab"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_TAB_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_TAB_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="indent_size"
+                    type="list"
+                    default="4"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_INDENT_SIZE_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_INDENT_SIZE_DESC"
+                    filter="integer"
+                    showon="enable_tab:1"
+                >
+                    <option value="2">2</option>
+                    <option value="4">4</option>
+                    <option value="8">8</option>
+                </field>
+
+                <field
+                    name="indent_with_tabs"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_INDENT_WITH_TABS_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_INDENT_WITH_TABS_DESC"
+                    filter="integer"
+                    showon="enable_tab:1"
+                >
+                    <option value="0">PLG_SYSTEM_CODEMIRROREXTENDED_OPTION_SPACES</option>
+                    <option value="1">PLG_SYSTEM_CODEMIRROREXTENDED_OPTION_TABS</option>
+                </field>
+
+                <field
+                    name="line_wrapping"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_LINE_WRAPPING_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_LINE_WRAPPING_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="show_toolbar"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_SHOW_TOOLBAR_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_SHOW_TOOLBAR_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="enable_go_to_line"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_GO_TO_LINE_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_GO_TO_LINE_DESC"
+                    filter="integer"
+                    showon="show_toolbar:1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="saving" label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELDSET_SAVING">
+                <field
+                    name="enable_save_shortcut"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_SAVE_SHORTCUT_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_ENABLE_SAVE_SHORTCUT_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="track_changes"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_TRACK_CHANGES_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_TRACK_CHANGES_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="warn_unsaved"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_WARN_UNSAVED_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_WARN_UNSAVED_DESC"
+                    filter="integer"
+                    showon="track_changes:1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="fallback_standard_save"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    label="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_FALLBACK_STANDARD_SAVE_LABEL"
+                    description="PLG_SYSTEM_CODEMIRROREXTENDED_FIELD_FALLBACK_STANDARD_SAVE_DESC"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

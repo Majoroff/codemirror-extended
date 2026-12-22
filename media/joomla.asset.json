@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_system_codemirrorextended",
+  "version": "1.0.12",
+  "description": "System - CodeMirror Extended",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg.system-codemirrorextended",
+      "type": "style",
+      "uri": "plg_system_codemirrorextended/css/codemirror-extended.css"
+    },
+    {
+      "name": "plg.system-codemirrorextended",
+      "type": "script",
+      "uri": "plg_system_codemirrorextended/js/codemirror-extended.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "type": "module"
+      }
+    }
+  ]
+}
